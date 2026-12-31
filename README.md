@@ -1,5 +1,5 @@
 # Asterwhy | Development preview
-Static website with Programs, Pricing, How it works, FAQ, Careers, an animated Discovery lab and an offline invitation-only portal prototype. All text and student records are fictional examples. Registration, real account sign-in, hiring and payments are not enabled.
+Static website with Programs, Pricing, How it works, FAQ, Careers, a scroll-driven learning journey integrated into the homepage and an offline invitation-only portal prototype. All text and student records are fictional examples. Registration, real account sign-in, hiring and payments are not enabled.
  
 ## Run locally
 Open index.html or use any local static server. No build step, frameworks, external fonts, or required remote assets. All website paths are relative, compatible with GitHub Pages project subpaths. Deployment source: repository root with .nojekyll. The GitHub Pages preview is public, not an operational tutoring service. Do not upload private guidance, personal information or the Together for Health project.
