@@ -1,0 +1,29 @@
+// Reference rules for a separate approved Asterwhy project; not deployed.
+// Trusted backend exclusively provisions adult-approved account and explicit tab grants.
+// Each section has its own private records; client-side writes are denied.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+    function accountApproved(uid) {
+      return own(uid) &&
+        exists(/databases/$(database)/documents/accounts/$(uid)) &&
+        get(/databases/$(database)/documents/accounts/$(uid)).data.active == true &&
+        get(/databases/$(database)/documents/accounts/$(uid)).data.adultVerified == true;
+    }
+    function canReadSection(uid, section) {
+      return accountApproved(uid) &&
+        get(/databases/$(database)/documents/accounts/$(uid)).data.tabs is list &&
+        section in get(/databases/$(database)/documents/accounts/$(uid)).data.tabs;
+    }
+    match /accounts/{uid} {
+      allow get: if own(uid);
+      allow list, create, update, delete: if false;
+      match /sections/{section}/records/{id} {
+        allow get, list: if canReadSection(uid, section);
+        allow write: if false;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
